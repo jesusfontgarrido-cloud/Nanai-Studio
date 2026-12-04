@@ -1,0 +1,22 @@
+---
+/**
+ * Footer of every public page. On the home page the whole page fades to black behind it
+ * (data-dark); inner pages have no dark room, so the footer paints its own.
+ */
+import { site } from '../../data/site';
+
+interface Props {
+  tone?: 'home' | 'solid';
+}
+
+const { tone = 'solid' } = Astro.props;
+const home = tone === 'home';
+---
+
+<footer class:list={['wrap', { 'foot-solid': !home }]} data-dark={home ? '' : undefined}>
+  <img src="/img/logo-blanco.svg" alt="Nanai Studio" width="150" height="19" data-footlogo={home ? '' : undefined} />
+  <div class="row">
+    <span>Estudio creativo en Sevilla</span>
+    <span><a href="/trabajos/">Trabajos</a> · <a href="/sobre-nosotros/">Sobre nosotros</a> · <a href={site.weddings} target="_blank" rel="noopener">Nanai Weddings</a> · <a href={site.instagram} target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+</footer>

@@ -1,0 +1,38 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import '../../styles/studio/pages.css';
+import CtaBand from '../../components/studio/CtaBand.astro';
+import SiteFooter from '../../components/studio/SiteFooter.astro';
+---
+
+<StudioLayout title="Lima Sorda · Nanai Studio" description="Lima Sorda: Su producto y la imagen de sus locales: platos y postres con su estilismo, y el local con su equipo." kind="page">
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="/" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/" class="hide-m">Inicio</a><a href="/trabajos/" aria-current="page">Trabajos</a><a href="/sobre-nosotros/"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="/#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
+<main id="main">
+<nav class="subbar" aria-label="Proyectos"><div class="wrap sb-in"><a class="sb-back" href="/trabajos/"><span class="arrow">←</span> Trabajos <span class="sb-sep">/</span> <b>Lima Sorda</b></a><span class="sb-pn"><a href="/trabajos/nanai-weddings/" aria-label="Anterior: Nanai Weddings"><span class="arrow">←</span><span class="l-d"> Nanai Weddings</span></a><span class="sb-n">03 / 09</span><a href="/trabajos/ana-vas/" aria-label="Siguiente: Ana Vas"><span class="l-d">Ana Vas </span><span class="arrow">→</span></a></span></div></nav>
+  <section class="phead wrap">
+    <p class="label" data-up>Restauración</p>
+    <h1 data-h1>Lima Sorda</h1>
+    <p class="lead" data-up>Su producto y la imagen de sus locales: platos y postres con su estilismo, y el local con su equipo.</p>
+    <div class="meta" data-up><div><span class="label">Qué hicimos</span><ul class="tags"><li>Fotografía de producto</li><li>Food styling</li><li>Imagen de los locales</li></ul></div></div>
+  </section>
+  <div class="wrap"><figure class="phero " data-zoom style="margin-top:0"><img src="/img/postres.webp" alt="Postres de Lima Sorda en una tabla de pizarra en cruz, con el logo en el centro"><figcaption class="cartela" aria-hidden="true"><span class="c-tl">NANAI STUDIO</span><span class="c-tr">FOTOGRAFÍA · JESÚS FONT</span><b class="c-t">La carta</b><span class="c-bl">LIMA SORDA</span><span class="c-br">FOTOGRAFÍA DE PRODUCTO</span></figcaption></figure></div>
+  <section class="story wrap"><p class="label" data-up>El encargo</p><div class="st-t" data-up data-kids><h2>Que la carta se vea como sabe</h2><p>Fotografía para la carta y las redes de un grupo de restauración, y la imagen de sus locales.</p></div></section>
+  <section class="pfig full wrap"><div class="trio">
+      <figure data-zoom style="aspect-ratio:2/3"><img src="/img/carne.webp" alt="Plato de carne con patatas sobre tabla de madera" loading="lazy"></figure>
+      <figure data-zoom style="aspect-ratio:2/3"><img src="/img/lima-sorda-postre.webp" alt="Postre en tarro de cristal con galleta" loading="lazy"></figure>
+      <figure data-zoom style="aspect-ratio:2/3"><img src="/img/lima-sorda-casa-manolo.webp" alt="Un camarero de Lima Sorda, con el logo en el delantal, ante la fachada de Casa Manolo" loading="lazy" style="object-position:84% 50%"></figure>
+    </div></section>
+  <section class="story wrap"><p class="label" data-up>El producto</p><div class="st-t" data-up data-kids><h2>Cada plato, con su luz</h2><p>Fondos de pizarra y madera, luz lateral y el estilismo justo para que el plato mande: la carne, las patatas y los postres en tarro.</p></div></section>
+  <section class="pfig full wrap"><figure class="wideimg" data-zoom><img src="/img/lima-sorda-postres-mesa.webp" alt="Mesa con los postres de Lima Sorda" loading="lazy"></figure></section>
+  <section class="story wrap"><p class="label" data-up>El local</p><div class="st-t" data-up data-kids><h2>La casa y su equipo</h2><p>Fotos de los locales con su gente trabajando: el delantal con el logo, la fachada y el servicio.</p></div></section>
+  <section class="pfig full wrap"><figure class="wideimg" data-zoom><img src="/img/lima-sorda-casa-manolo.webp" alt="Un camarero de Lima Sorda ante la fachada de Casa Manolo" loading="lazy" style="object-position:70% 40%"></figure></section>
+  <section class="story wrap"><p class="label" data-up>Qué hicimos</p><div class="st-t" data-up data-kids><h2>Producto, estilismo y local</h2><p>Fotografía de producto con food styling, edición y color, y fotos del local con su equipo trabajando.</p></div></section>
+  <div class="next wrap"><div><span class="label">Siguiente proyecto</span><a class="big" href="/trabajos/ana-vas/">Ana Vas <span class="arrow">→</span></a></div><a class="pill" href="/trabajos/">Todos los trabajos</a></div>
+  <CtaBand />
+  <SiteFooter />
+</main>
+</StudioLayout>

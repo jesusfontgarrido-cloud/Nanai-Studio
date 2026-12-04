@@ -1,60 +1,36 @@
 ---
-/**
- * Trabajos: el trabajo del estudio y nada más. El discurso (método, proceso, preguntas)
- * vive en la home. /marcas, /artistas y /musica redirigen aquí.
- *
- * Una sola página, sin filtros: cada tipo de trabajo va en su propio plano
- * (marcas, artistas y creadores), uno detrás de otro.
- */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/flat.css';
-import '../styles/cv-skin.css';
-import FlatMotion from '../components/flat/FlatMotion.astro';
-import FlatFx from '../components/flat/FlatFx.astro';
-import FlatDock from '../components/flat/FlatDock.astro';
-import FlatCats from '../components/flat/FlatCats.astro';
-import FlatPageHeader from '../components/flat/FlatPageHeader.astro';
-import FlatWork from '../components/flat/FlatWork.astro';
-import FlatFaq from '../components/flat/FlatFaq.astro';
-import FlatReviews from '../components/flat/FlatReviews.astro';
-import FlatContact from '../components/flat/FlatContact.astro';
-import FlatFooter from '../components/flat/FlatFooter.astro';
 import SeoWork from '../components/flat/SeoWork.astro';
-import FlatPhotos from '../components/flat/FlatPhotos.astro';
-import { contentProjects, marketingProjects, musicProjects, visible } from '../data/work';
-import { workFaq, workPage } from '../data/copy';
+import * as work from '../data/work';
+import StudioLayout from '../layouts/StudioLayout.astro';
+import '../styles/studio/pages.css';
+import CtaBand from '../components/studio/CtaBand.astro';
+import SiteFooter from '../components/studio/SiteFooter.astro';
+
+const shown = new Set(["1EJ0qy_TeH8", "5P3IieOyEZ8", "Af81rQXx0Yo", "BRB6WrXJZEA", "BsLbH6UDpgo", "ErdE2j9k-R4", "McFee5DrY8s", "V-kJgESlrmU", "X9rKRdIHmTI", "ZxRvXqU2u40", "e0-3fNZ9UlY", "hLExGC-A2lM", "hbivGEOLbW8", "iq7kOCV1Mj4", "lSBKnSD0No4", "tqWtqHeIXnc", "x2hmLLqKDAU", "yRmsgPeNcUA", "yptl01VvWqs"]);
+const videos = Object.values(work)
+  .filter(Array.isArray)
+  .flat()
+  .filter((item): item is work.Project => typeof item === 'object' && 'youtubeId' in item && shown.has(item.youtubeId ?? ''));
 ---
 
-<BaseLayout
-  title="Trabajos | Vídeo publicitario, videoclips y fotografía en Sevilla | Nanai Studio"
-  description="Portfolio de Nanai Studio, productora audiovisual en Sevilla: anuncios y vídeo de producto, branded content, podcast, contenido para redes, videoclips y fotografía gastronómica y de moda."
-  path="/trabajos/"
->
-  <SeoWork projects={[...marketingProjects, ...contentProjects, ...musicProjects]} />
-  <div class="flat">
-    <FlatMotion />
-    <FlatFx />
-    <FlatDock docked />
-    <FlatCats
-      items={[
-        { id: 'trabajo', label: 'Marketing y anuncios' },
-        { id: 'branded', label: 'Branded content' },
-        { id: 'videoclips', label: 'Videoclips' },
-        { id: 'fotografia', label: 'Fotografía' },
-      ]}
-    />
-
-    <main id="contenido" class="has-cats">
-      <FlatPageHeader num="01" label="Trabajos" title={workPage.title} deck={workPage.deck} />
-      <FlatWork id="trabajo" title="Marketing y anuncios" deck="Piezas para captar clientes, convertir y lanzar productos, también con inteligencia artificial." projects={visible(marketingProjects)} lead fallbackHref="#contacto" />
-      <FlatWork id="branded" title="Branded content, eventos y redes" deck="Podcasts, entrevistas, eventos y contenido vertical: todo lo que una marca necesita para seguir hablando." projects={visible(contentProjects)} fallbackHref="#contacto" />
-      <FlatWork id="videoclips" title="Videoclips" deck="Concepto visual, iluminación y dirección de arte para artistas." projects={visible(musicProjects)} fallbackHref="#contacto" />
-      <FlatPhotos />
-      <FlatFaq items={workFaq} />
-      <FlatReviews />
-      <FlatContact />
-    </main>
-
-    <FlatFooter />
-  </div>
-</BaseLayout>
+<StudioLayout title="Trabajos · Nanai Studio" description="Trabajos de Nanai Studio: anuncios, lanzamientos, webs, fotografía y videoclips, con lo que hicimos en cada proyecto." kind="page">
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="/" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/" class="hide-m">Inicio</a><a href="/trabajos/" aria-current="page">Trabajos</a><a href="/sobre-nosotros/"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="/#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
+<main id="main">
+  <section class="phead wrap">
+    <h1 data-h1>Trabajos</h1>
+    <p class="lead" data-up>Lo que hemos hecho para marcas, empresas y artistas. Cada proyecto, con lo que hicimos.</p>
+  </section>
+  <section class="projects wrap" aria-label="Proyectos"><a class="pcard" href="/trabajos/traders-business-school/" data-up><span class="th"><video data-auto src="/img/traders-loop.mp4" poster="/img/tbs.webp" muted loop playsinline preload="none"></video></span><span class="t"><h2>Traders Business School</h2><span class="k">Formación online</span></span><ul class="tags"><li>Dirección creativa</li><li>Producción</li><li>Vídeo de venta</li><li>Spot</li><li>Anuncios con IA</li><li>Pódcast</li></ul></a><a class="pcard" href="/trabajos/nanai-weddings/" data-up><span class="th"><img src="/img/weddings/home-d.webp" alt="" loading="lazy" style="object-position:top"></span><span class="t"><h2>Nanai Weddings</h2><span class="k">Diseño web</span></span><ul class="tags"><li>Diseño web</li><li>Desarrollo</li><li>Textos</li><li>SEO técnico</li><li>Vídeo propio</li></ul></a><a class="pcard" href="/trabajos/lima-sorda/" data-up><span class="th"><img src="/img/postres.webp" alt="" loading="lazy"></span><span class="t"><h2>Lima Sorda</h2><span class="k">Restauración</span></span><ul class="tags"><li>Fotografía de producto</li><li>Food styling</li><li>Imagen de los locales</li></ul></a><a class="pcard" href="/trabajos/ana-vas/" data-up><span class="th"><img src="/img/impostora.webp" alt="" loading="lazy"></span><span class="t"><h2>Ana Vas</h2><span class="k">Música</span></span><ul class="tags"><li>Dirección</li><li>Producción</li></ul></a><a class="pcard" href="/trabajos/promua/" data-up><span class="th"><img src="/img/promua/p2.webp" alt="" loading="lazy"></span><span class="t"><h2>Promua</h2><span class="k">Evento · 18 aniversario</span></span><ul class="tags"><li>Dirección</li><li>Producción</li><li>Pieza de marca</li></ul></a></section>
+  <section class="group wrap" id="fotografia"><div class="gh"><h2 data-split><span class="em">Fotografía</span></h2><p class="label">Moda · Beauty · Retrato · Producto</p></div><div class="pcards3"><a class="pcard v" href="/trabajos/moda/" data-up><span class="th"><img src="/img/foto/moda/06.webp" alt="" loading="lazy"></span><span class="t"><h3>Moda</h3><span class="k">Fotografía · editorial</span></span></a><a class="pcard v" href="/trabajos/beauty/" data-up><span class="th"><img src="/img/foto/beauty/01.webp" alt="" loading="lazy"></span><span class="t"><h3>Beauty</h3><span class="k">Fotografía · Legno</span></span></a><a class="pcard v" href="/trabajos/retratos/" data-up><span class="th"><img src="/img/foto/retratos/PORTRAIT-04.webp" alt="" loading="lazy"></span><span class="t"><h3>Retratos</h3><span class="k">Fotografía</span></span></a><a class="pcard v" href="/trabajos/social/" data-up><span class="th"><img src="/img/foto/social/adrian-noemi-11.webp" alt="" loading="lazy"></span><span class="t"><h3>Bodas y eventos</h3><span class="k">Fotografía social</span></span></a></div><p class="also-yt">Y el producto de <a href="/trabajos/lima-sorda/">Lima Sorda <span class="arrow">→</span></a></p></section>
+  <section class="group wrap" id="anuncios"><div class="gh"><h2 data-split>Anuncios y <span class="em">lanzamientos</span></h2><p class="label">Traders Business School</p></div><div class="grid-yt"><a class="yt feature" href="https://www.youtube.com/watch?v=yptl01VvWqs" target="_blank" rel="noopener" data-yt="yptl01VvWqs" data-title="Vídeo de producto · curso de trading"><span class="th"><img src="/img/yt/yptl01VvWqs.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Vídeo de producto · curso de trading</b><small>Lanzamiento · página de venta</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=e0-3fNZ9UlY" target="_blank" rel="noopener" data-yt="e0-3fNZ9UlY" data-title="Spot publicitario"><span class="th"><img src="/img/yt/e0-3fNZ9UlY.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Spot publicitario</b><small>Anuncio · captación</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=yRmsgPeNcUA" target="_blank" rel="noopener" data-yt="yRmsgPeNcUA" data-title="Trading algorítmico"><span class="th"><img src="/img/yt/yRmsgPeNcUA.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Trading algorítmico</b><small>Pieza de campaña</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=ErdE2j9k-R4" target="_blank" rel="noopener" data-yt="ErdE2j9k-R4" data-title="Pieza hecha con IA"><span class="th"><img src="/img/yt/ErdE2j9k-R4.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Pieza hecha con IA</b><small>Anuncio · hecho con IA</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=V-kJgESlrmU" target="_blank" rel="noopener" data-yt="V-kJgESlrmU" data-title="Webinar de trading algorítmico"><span class="th"><img src="/img/yt/V-kJgESlrmU.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Webinar de trading algorítmico</b><small>Anuncio · hecho con IA</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=hbivGEOLbW8" target="_blank" rel="noopener" data-yt="hbivGEOLbW8" data-title="La desinformación en el trading"><span class="th"><img src="/img/yt/hbivGEOLbW8.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>La desinformación en el trading</b><small>Pieza de campaña</small></span></a></div></section>
+  <section class="group wrap" id="marca-redes"><div class="gh"><h2 data-split>Marca, eventos y <span class="em">redes</span></h2><p class="label">Promua · La Barbería de Flory · Zeling · TBS</p></div><div class="grid-yt two"><a class="yt" href="https://www.youtube.com/watch?v=x2hmLLqKDAU" target="_blank" rel="noopener" data-yt="x2hmLLqKDAU" data-title="Así se invierten 125 M de euros"><span class="th"><img src="/img/yt/x2hmLLqKDAU.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Así se invierten 125 M de euros</b><small>Traders Business School · pódcast</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=X9rKRdIHmTI" target="_blank" rel="noopener" data-yt="X9rKRdIHmTI" data-title="18 aniversario"><span class="th"><img src="/img/yt/X9rKRdIHmTI.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>18 aniversario</b><small>Promua · evento</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=1EJ0qy_TeH8" target="_blank" rel="noopener" data-yt="1EJ0qy_TeH8" data-title="Reels"><span class="th"><img src="/img/yt/1EJ0qy_TeH8.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Reels</b><small>La Barbería de Flory · redes</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=BsLbH6UDpgo" target="_blank" rel="noopener" data-yt="BsLbH6UDpgo" data-title="Entrenamiento para La Velada del Año"><span class="th"><img src="/img/yt/BsLbH6UDpgo.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Entrenamiento para La Velada del Año</b><small>Zeling · teaser documental</small></span></a></div></section>
+  <section class="group wrap" id="videoclips"><div class="gh"><h2 data-split><span class="em">Videoclips</span></h2><p class="label">Ana Vas · La2bleT · Rubén Avilés · Juandi</p></div><div class="grid-yt"><a class="yt feature" href="https://www.youtube.com/watch?v=hLExGC-A2lM" target="_blank" rel="noopener" data-yt="hLExGC-A2lM" data-title="Hogueras"><span class="th"><img src="/img/yt/hLExGC-A2lM.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Hogueras</b><small>Juandi · producción integral de Nanai Studio</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=lSBKnSD0No4" target="_blank" rel="noopener" data-yt="lSBKnSD0No4" data-title="La Impostora"><span class="th"><img src="/img/yt/lSBKnSD0No4.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>La Impostora</b><small>Ana Vas · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=iq7kOCV1Mj4" target="_blank" rel="noopener" data-yt="iq7kOCV1Mj4" data-title="Fama de Maleante"><span class="th"><img src="/img/yt/iq7kOCV1Mj4.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Fama de Maleante</b><small>Ana Vas · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=ZxRvXqU2u40" target="_blank" rel="noopener" data-yt="ZxRvXqU2u40" data-title="Quemando Vitamina"><span class="th"><img src="/img/yt/ZxRvXqU2u40.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Quemando Vitamina</b><small>La2bleT · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=5P3IieOyEZ8" target="_blank" rel="noopener" data-yt="5P3IieOyEZ8" data-title="Ojitos Frenesí"><span class="th"><img src="/img/yt/5P3IieOyEZ8.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Ojitos Frenesí</b><small>La2bleT · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=Af81rQXx0Yo" target="_blank" rel="noopener" data-yt="Af81rQXx0Yo" data-title="A mí quién me salva"><span class="th"><img src="/img/yt/Af81rQXx0Yo.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>A mí quién me salva</b><small>Rubén Avilés · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=McFee5DrY8s" target="_blank" rel="noopener" data-yt="McFee5DrY8s" data-title="Báilame"><span class="th"><img src="/img/yt/McFee5DrY8s.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Báilame</b><small>Ana Vas y El Amaro · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=tqWtqHeIXnc" target="_blank" rel="noopener" data-yt="tqWtqHeIXnc" data-title="Lo que digan"><span class="th"><img src="/img/yt/tqWtqHeIXnc.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Lo que digan</b><small>Ana Vas · videoclip</small></span></a><a class="yt" href="https://www.youtube.com/watch?v=BRB6WrXJZEA" target="_blank" rel="noopener" data-yt="BRB6WrXJZEA" data-title="Egoísta"><span class="th"><img src="/img/yt/BRB6WrXJZEA.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>Egoísta</b><small>Ana Vas · videoclip</small></span></a></div></section>
+  <CtaBand />
+  <SiteFooter />
+</main>
+<SeoWork projects={videos} />
+</StudioLayout>

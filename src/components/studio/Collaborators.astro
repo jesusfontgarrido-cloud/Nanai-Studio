@@ -1,0 +1,128 @@
+---
+/** Collaborators strip, shared by the home page and the about page. */
+interface Props {
+  variant?: 'home' | 'about';
+}
+
+const { variant = 'home' } = Astro.props;
+const onHome = variant === 'home';
+---
+
+  <section class="colab wrap" id="colaboradores" data-sec-id={onHome ? "colaboradores" : undefined} aria-labelledby="colab-h">
+    <div class="colab-head">
+      <div><p class="label">Colaboradores</p>{onHome ? (
+      <h2 id="colab-h" data-split>¿Cómo abarcamos <span class="em">todo esto</span>?</h2>
+      ) : (
+      <h2 id="colab-h" data-split>Gente de oficio, <span class="em">con nombre</span></h2>
+      )}</div>
+      {onHome ? (
+      <p class="colab-lead">Contamos con profesionales de cada sector que colaboran con nosotros cuando el proyecto lo pide. Gente con años de oficio y nombre propio, que sube el nivel de todo lo que hacemos.</p>
+      ) : (
+      <p class="colab-lead">Cuando un encargo pide más manos, llamamos a profesionales del sector con años de oficio y nombre propio. Pulsa en cada uno para ver quién es y qué ha hecho.</p>
+      )}
+    </div>
+    <div class="cards" role="list" aria-label="Colaboradores">
+      <div class="ccard" role="listitem">
+        <button class="ccard-btn" type="button" aria-expanded="false" aria-controls="colab-jose" data-colab>
+          <img class="ccard-sticker" src="/img/colab/golondrina.webp" alt="" width="152" height="130" loading="lazy">
+          <span class="ccard-media">
+            <img class="ccard-photo" src="/img/colab/jose.webp" alt="Retrato de José Antonio Pérez" width="720" height="1080" loading="lazy">
+            <img class="ccard-blur" src="/img/colab/jose.webp" alt="" width="720" height="1080" loading="lazy">
+            <span class="ccard-name"><b>José Antonio Pérez</b><span class="ccard-st"><span class="dot"></span>Diseño gráfico y dirección de arte</span></span>
+          </span>
+          <span class="ccard-foot">
+            <span class="ccard-av"><img class="full face" src="/img/colab/jose.webp" alt="" width="720" height="1080" loading="lazy"></span>
+            <span class="ccard-sig"><img src="/img/colab/monochrome.svg" alt="Monochrome" width="143" height="18"><small>@monochrome_dsg</small></span>
+            <span class="ccard-cta"><span class="crow-plus" aria-hidden="true"></span><span class="t-o">Ver ficha</span><span class="t-c">Cerrar</span></span>
+          </span>
+        </button>
+      </div>
+      <div class="ccard dark-top" role="listitem">
+        <button class="ccard-btn" type="button" aria-expanded="false" aria-controls="colab-redcream" data-colab>
+          <span class="ccard-media">
+            <img class="ccard-photo" src="/img/colab/redcream-estudio.webp" alt="La sala A de RedCream Studio: consola, monitores y micrófono" width="802" height="1002" loading="lazy">
+            <img class="ccard-blur" src="/img/colab/redcream-estudio.webp" alt="" width="802" height="1002" loading="lazy">
+            <span class="ccard-name"><b>RedCream Studio</b><span class="ccard-st"><span class="dot"></span>Producción, mezcla y máster</span></span>
+          </span>
+          <span class="ccard-foot">
+            <span class="ccard-av"><img class="full" src="/img/colab/redcream-logo.webp" alt="" width="161" height="161" loading="lazy"></span>
+            <span class="ccard-sig"><b>Grego y Manu</b><small>@redcreamstudio</small></span>
+            <span class="ccard-cta"><span class="crow-plus" aria-hidden="true"></span><span class="t-o">Ver ficha</span><span class="t-c">Cerrar</span></span>
+          </span>
+        </button>
+      </div>
+      {onHome && (
+      <div class="ccard dark-top" role="listitem">
+        <button class="ccard-btn" type="button" aria-expanded="false" aria-controls="colab-claude" data-colab>
+          <span class="ccard-media is-logo">
+            <img class="ccard-symbol" src="/img/colab/claude-symbol.svg" alt="" width="100" height="100" loading="lazy">
+            <span class="ccard-name"><b>Claude</b><span class="ccard-st"><span class="dot"></span>Herramienta de apoyo</span></span>
+          </span>
+          <span class="ccard-foot">
+            <span class="ccard-av is-ai" aria-hidden="true"><img src="/img/colab/claude-symbol.svg" alt="" width="100" height="100" loading="lazy"></span>
+            <span class="ccard-sig"><b>Claude, de Anthropic</b><small>Herramienta de IA</small></span>
+            <span class="ccard-cta"><span class="crow-plus" aria-hidden="true"></span><span class="t-o">Ver ficha</span><span class="t-c">Cerrar</span></span>
+          </span>
+        </button>
+      </div>
+      )}
+    </div>
+    <div class="cpanel" id="colab-jose" role="region" aria-label="José Antonio Pérez · Monochrome">
+      <div class="cpanel-in"><div class="cgrid">
+            <div class="cr-body" style="--d:0ms">
+              <p>Diseñador de Sevilla. Firma como Monochrome y ha llevado la imagen de Bengala Spain, Petroprix y Komobi. Hoy es Design Manager en Traders Business School. Identidad visual, ilustración, packaging, interfaces y motion.</p>
+              <blockquote class="cr-quote">«La herramienta más pura que tiene el ser humano de hacer eco en la conciencia colectiva de una idea o un mensaje»<cite>José Antonio, sobre qué es para él el diseño gráfico</cite></blockquote>
+              <a class="case-link" href="https://monochrome.website/" target="_blank" rel="noopener">Ver su trabajo<span class="dom"> · monochrome.website</span> <span class="arrow">↗</span></a>
+            </div>
+            <ul class="cr-stats" style="--d:60ms">
+              <li><b>+160</b><span>Gasolineras con la identidad de Petroprix que rediseñó.</span></li>
+              <li><b>7+</b><span>Años de experiencia profesional en diseño.</span></li>
+              <li><b>3</b><span>Rebrandings completos de marca.</span></li>
+            </ul>
+            <div class="cr-logos" style="--d:120ms">
+              <p class="label">Marcas que ha diseñado</p>
+              <ul>
+              <li style="--h:22px"><img src="/img/colab/logo-petroprix.svg" alt="Petroprix" width="108" height="24" loading="lazy"></li>
+              <li style="--h:26px"><img src="/img/colab/logo-tbs.svg" alt="Traders Business School" width="90" height="24" loading="lazy"></li>
+              <li style="--h:22px"><img src="/img/colab/logo-picoteos.svg" alt="Picoteo's" width="118" height="27" loading="lazy"></li>
+              <li style="--h:20px"><img src="/img/colab/logo-dayo.svg" alt="Dayo" width="108" height="24" loading="lazy"></li>
+              <li style="--h:25px"><img src="/img/colab/logo-lcdg.svg" alt="La Caverna del Gamer" width="74" height="21" loading="lazy"></li>
+              <li style="--h:28px"><img src="/img/colab/logo-leuk.svg" alt="LEUK" width="51" height="24" loading="lazy"></li>
+              <li style="--h:22px"><img src="/img/colab/logo-rosse.svg" alt="Rosse, escuela de canto" width="72" height="18" loading="lazy"></li>
+              </ul>
+            </div>
+      </div></div>
+    </div>
+    <div class="cpanel" id="colab-redcream" role="region" aria-label="RedCream Studio">
+      <div class="cpanel-in"><div class="cgrid">
+            <div class="cr-body" style="--d:0ms">
+              <p>Estudio de grabación y producción musical en Dos Hermanas (Sevilla). Lo llevan Grego Fdez, productor y mezclador, y Manu Kirós, productor musical. Han trabajado con cientos de artistas: producción, grabación, mezcla y máster.</p>
+              <p class="cr-credits">Manu produjo «Se lo quedé» y «BenZZzz» de Essekarobe, con mezcla y máster de Grego. Han estado en el camp del disco «Un día nuevo» de Averzzo, en Madrid, y montaron en su estudio el camp del libro «Del boom bap al 808» de Jorge Urba.</p>
+              <a class="case-link" href="https://www.instagram.com/redcreamstudio/" target="_blank" rel="noopener">Ver el estudio<span class="dom"> · @redcreamstudio</span> <span class="arrow">↗</span></a>
+            </div>
+            <ul class="cr-stats" style="--d:60ms">
+              <li><b>2</b><span>Salas: la A para producir y grabar; la B para mezcla y mastering.</span></li>
+              <li><b>2</b><span>Productores al frente, Grego y Manu.</span></li>
+              <li><b>Cientos</b><span>De artistas en su historial.</span></li>
+            </ul>
+            <div class="cr-logos" style="--d:120ms">
+              <p class="label">Han trabajado con</p>
+              <ul class="names"><li>Essekarobe</li><li>Averzzo</li><li>Ana Vas</li><li>La2bleT</li><li>Robe Reina</li><li>Jorge Urba</li></ul>
+            </div>
+      </div></div>
+    </div>
+    {onHome && (
+    <div class="cpanel" id="colab-claude" role="region" aria-label="Claude, de Anthropic">
+      <div class="cpanel-in"><div class="cgrid">
+            <div class="cr-body" style="--d:0ms">
+              <p>Usamos herramientas de IA, sobre todo Claude, de Anthropic, como apoyo para ganar agilidad en el proceso. No sustituye nada de lo que hacemos: las ideas, la dirección y cada decisión son nuestras.</p>
+              <p class="cr-credits">Es una herramienta más del estudio, como la cámara o el programa de montaje: nos ayuda a llegar antes, no a hacer el trabajo por nosotros.</p>
+            </div>
+            <div class="cr-uses" style="--d:60ms">
+              <p class="label">En qué nos apoya</p>
+              <ol><li><b>Investigar</b><span>Ordenar referencias y datos antes de producir.</span></li><li><b>Probar</b><span>Explorar más ideas y variantes en menos tiempo.</span></li><li><b>Montar</b><span>Quitarnos tareas repetitivas en la edición.</span></li><li><b>Construir</b><span>Agilizar el desarrollo de las webs y herramientas que hacemos.</span></li></ol>
+            </div>
+      </div></div>
+    </div>
+    )}
+  </section>

@@ -4,7 +4,26 @@ Web de Nanai Studio, productora audiovisual creativa de Sevilla, dirigida por Je
 Todo el contenido visible va en español. El código (variables, clases, commits) en inglés.
 El criterio visual sale de la skill `estilo-nanai` (rúbrica de la sección 8).
 
-## Lenguaje del CV (15/16-11-2026, rama claude/web-estilo-cv) — MANDA SOBRE LO DE ABAJO
+## Web 2026 (publicada el 4-12-2026) — MANDA SOBRE TODO LO DE ABAJO
+
+Diseño del artefacto «Nanai Studio Web 2026», portado a Astro. Nanai se presenta como **estudio
+creativo** (estrategia, vídeo, foto y webs). Lo de abajo (lenguaje del CV, editorial limpia) solo
+sigue vivo en `/jesus-font`.
+
+- **Páginas:** `/`, `/trabajos/`, `/trabajos/<caso>/`, `/sobre-nosotros/`. Piezas en
+  `src/components/studio/`, `src/layouts/StudioLayout.astro`, `src/styles/studio/`,
+  `src/scripts/studio/` (GSAP + Lenis de npm). Imágenes y vídeos en `public/img/`.
+- **Formulario:** `ContactForm.astro` (Web3Forms con fetch; en desarrollo no envía).
+- **Instagram de Jesús** (solo en Sobre nosotros): foto fija en `src/data/instagram.ts` y
+  `public/img/insta/`; para refrescar, cambiar ids y portadas.
+- **Claude** sale solo en la portada (Colaboradores) como herramienta de apoyo, nunca como quien
+  hace el trabajo; en Sobre nosotros no.
+- **Reel de portada:** solo planos sin subtítulos incrustados (chocan con el titular). Guion en
+  `../Nanai-Studio-creativo/_reel/reel.py`.
+- **Producción:** push a `main` despliega nanaistudio.es (Cloudflare Workers Builds). La web
+  anterior es el commit `61abcf9`.
+
+## Lenguaje del CV (15/16-11-2026, rama claude/web-estilo-cv)
 
 **El CV de Jesús (/jesus-font) es la base de cómo deben ser sus webs**, con el ritmo de
 lukebaffait.fr como inspiración (nunca copia): la página es un solo escenario que avanza con el

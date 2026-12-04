@@ -1,0 +1,87 @@
+---
+/**
+ * Contact form, sent to the studio inbox through Web3Forms without leaving the page.
+ * Without JS it posts normally and Web3Forms shows its own confirmation. Disabled in dev.
+ */
+import { site } from '../../data/site';
+
+const needs = ['Vídeo', 'Foto', 'Web', 'Estrategia', 'No lo sé todavía'];
+---
+
+<form id="form" action="https://api.web3forms.com/submit" method="POST" data-contact-form>
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value="Nuevo mensaje desde la web de Nanai Studio" />
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden />
+  <fieldset>
+    <legend>¿Qué necesitas?</legend>
+    <div class="needs">
+      {needs.map((need) => (
+        <label><input type="checkbox" name="necesita" value={need} /><span>{need}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="frow">
+    <label class="field">Nombre o empresa<input name="nombre" autocomplete="name" required maxlength="120" /></label>
+    <label class="field">Correo o teléfono<input name="contacto" autocomplete="email" required maxlength="160" /></label>
+  </div>
+  <label class="field">Qué quieres conseguir<textarea name="mensaje" required maxlength="3000" placeholder="Un lanzamiento, una campaña, contenido para redes, una web…"></textarea></label>
+  <button class="pill solid send" type="submit">Enviar</button>
+  <p class="form-legal">Usamos estos datos solo para contestarte.</p>
+  <p class="form-note" role="status" aria-live="polite" data-form-note></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const note = form.querySelector<HTMLElement>('[data-form-note]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const contact = form.elements.namedItem('contacto') as HTMLInputElement;
+
+    const say = (text: string, state: 'ok' | 'error' | '' = '') => {
+      if (!note) return;
+      note.textContent = text;
+      note.dataset.state = state;
+    };
+
+    // A reply needs something we can actually answer to: an email or a phone number
+    const checkContact = () => {
+      const value = contact.value.trim();
+      const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      const isPhone = /^\+?[\d\s().-]+$/.test(value) && value.replace(/\D/g, '').length >= 9;
+      contact.setCustomValidity(value && !isMail && !isPhone ? 'Escribe un correo o un teléfono para poder contestarte.' : '');
+    };
+    contact.addEventListener('input', checkContact);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      checkContact();
+      if (!form.reportValidity()) return;
+      if (import.meta.env.DEV) return say('Modo desarrollo: el envío está desactivado.');
+
+      const fields = new FormData(form);
+      const data: Record<string, string> = {};
+      fields.forEach((value, key) => {
+        data[key] = data[key] ? `${data[key]}, ${value}` : String(value).trim();
+      });
+      if (data.contacto.includes('@')) data.replyto = data.contacto;
+      data.from_name = `${data.nombre} · web de Nanai Studio`;
+
+      if (button) button.disabled = true;
+      say('Enviando…');
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message);
+        form.reset();
+        say('Recibido. Te contestamos en menos de 48 horas.', 'ok');
+      } catch {
+        say('No se ha podido enviar. Prueba otra vez o escríbenos por WhatsApp o por correo.', 'error');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>

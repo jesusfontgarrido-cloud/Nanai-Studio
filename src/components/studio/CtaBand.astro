@@ -1,0 +1,14 @@
+---
+/** Closing call to action of the inner pages. */
+import { site } from '../../data/site';
+---
+
+<section class="cta-band wrap">
+  <h2 data-split>¿Lo <span class="em">hablamos</span>?</h2>
+  <p style="font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:40ch">Cuéntanos qué tienes en mente. Lo más rápido es WhatsApp.</p>
+  <div class="ctas">
+    <a class="pill solid" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp · 689 026 420</a>
+    <a class="pill" href="/#contacto">Rellenar el formulario</a>
+    <a class="pill" href={`mailto:${site.email}`}>Escríbenos un correo</a>
+  </div>
+</section>

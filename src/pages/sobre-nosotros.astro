@@ -1,52 +1,60 @@
 ---
-/**
- * Sobre nosotros: qué es Nanai Studio, la idea firmada por Jesús (completa, con los
- * principios), el rodaje, las preguntas y el contacto. /estudio redirige aquí.
- */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/flat.css';
-import '../styles/cv-skin.css';
-import FlatMotion from '../components/flat/FlatMotion.astro';
-import FlatFx from '../components/flat/FlatFx.astro';
-import FlatDock from '../components/flat/FlatDock.astro';
-import FlatPageHeader from '../components/flat/FlatPageHeader.astro';
-import FlatManifesto from '../components/flat/FlatManifesto.astro';
-import FlatGallery from '../components/flat/FlatGallery.astro';
 import SeoPerson from '../components/flat/SeoPerson.astro';
-import FlatFaq from '../components/flat/FlatFaq.astro';
-import FlatReviews from '../components/flat/FlatReviews.astro';
-import FlatContact from '../components/flat/FlatContact.astro';
-import FlatFooter from '../components/flat/FlatFooter.astro';
-import { studio, studioFaq } from '../data/copy';
-import teamPhoto from '../assets/media/bts/juandi-equipo-guitarra.jpg';
+import StudioLayout from '../layouts/StudioLayout.astro';
+import '../styles/studio/pages.css';
+import InstaFeed from '../components/studio/InstaFeed.astro';
+import Collaborators from '../components/studio/Collaborators.astro';
+import CtaBand from '../components/studio/CtaBand.astro';
+import SiteFooter from '../components/studio/SiteFooter.astro';
 ---
 
-<BaseLayout
-  title="Sobre nosotros | Jesús Font y Nanai Studio, productora creativa en Sevilla"
-  description="Nanai Studio es una productora creativa de Sevilla fundada por Jesús Font, filmmaker que combina audiovisual, estrategia y marketing para que cada pieza cumpla su objetivo."
-  path="/sobre-nosotros/"
->
-  <SeoPerson />
-  <div class="flat">
-    <FlatMotion />
-    <FlatFx />
-    <FlatDock docked />
-
-    <main id="contenido">
-      <FlatPageHeader
-        num="01"
-        label="Sobre nosotros"
-        title={['Quiénes', '*somos*']}
-        deck={studio.statement.join(' ')}
-        image={{ src: teamPhoto, alt: 'El equipo de Nanai Studio graba a un guitarrista y a los bailarines en la playa', credit: '@gallagm' }}
-      />
-      <FlatManifesto variant="full" />
-      <FlatGallery />
-      <FlatFaq items={studioFaq} />
-      <FlatReviews />
-      <FlatContact />
-    </main>
-
-    <FlatFooter />
-  </div>
-</BaseLayout>
+<StudioLayout title="Sobre nosotros · Nanai Studio" description="Nanai Studio, estudio creativo en Sevilla dirigido por Jesús Font, filmmaker creativo desde 2019." kind="page">
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="/" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/" class="hide-m">Inicio</a><a href="/trabajos/">Trabajos</a><a href="/sobre-nosotros/" aria-current="page"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="/#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
+<main id="main">
+  <section class="phead wrap">
+    <h1 data-h1>Un estudio <span class="em">dirigido</span> de principio a fin</h1>
+    <p class="lead" data-up>Nanai Studio es un estudio creativo de Sevilla: estrategia, vídeo, foto y webs para marcas, empresas, entidades y artistas.</p>
+  </section>
+  <section class="about wrap">
+    <div class="m" data-zoom><img src="/img/jesus.webp" alt="Jesús Font, director de Nanai Studio" loading="lazy"></div>
+    <div class="txt" data-up data-kids>
+      <p>Lo dirige Jesús Font, filmmaker creativo desde 2019.</p>
+      <p>Viene del marketing, como creative strategist: anuncios con un objetivo medible, donde los datos dicen a quién va cada pieza y con qué gancho abre. Desde ahí aprendió cada flujo de un equipo creativo: estrategia, guion, rodaje, montaje, diseño y lectura de datos.</p>
+      <p>Se apoya en la IA como herramienta para ganar agilidad: en el desarrollo de la web de Nanai Weddings, en las herramientas internas del estudio y en flujos de montaje que quitan tareas repetitivas. El criterio y las decisiones son siempre suyos.</p>
+      <ul class="results">
+        <li><b>4 M€</b><span>Objetivo de facturación alcanzado antes de lo previsto en 2025, con el equipo de marketing de Traders Business School.</span></li>
+        <li><b>+100 k€</b><span>Por encima del objetivo de beneficio mensual a finales de 2025.</span></li>
+        <li><b>+100</b><span>Piezas para campañas desde 2025.</span></li>
+      </ul>
+      <p class="label tl-hint">Trayectoria · pulsa cada etapa</p>
+      <ol class="timeline">
+        <li><details><summary><span class="d">2025 – hoy</span><b>Director · Nanai Studio</b><span class="crow-plus" aria-hidden="true"></span></summary><small>Dirección creativa, producción y postproducción para marcas y artistas.</small></details></li>
+        <li><details><summary><span class="d">2025 – hoy</span><b>Filmmaker creativo y fotógrafo · Traders Business School</b><span class="crow-plus" aria-hidden="true"></span></summary><small>Dentro del equipo de marketing: más de 100 piezas para campañas.</small></details></li>
+        <li class="plain"><span class="d">2025</span><b>Jefe de equipo de cámara y fotografía · Festival de Cortometrajes de Sevilla</b></li>
+        <li><details><summary><span class="d">2019 – hoy</span><b>Filmmaker y fotógrafo independiente</b><span class="crow-plus" aria-hidden="true"></span></summary><small>Redes, publicidad, eventos y el pódcast «Con Arte».</small></details></li>
+        <li><details><summary><span class="d">2019 – 2021</span><b>Grado Superior en Iluminación, Captación y Tratamiento de la Imagen</b><span class="crow-plus" aria-hidden="true"></span></summary><small>I.E.S. Néstor Almendros · nota media 9,2.</small></details></li>
+      </ol>
+    </div>
+  </section>
+  <InstaFeed />
+  <Collaborators variant="about" />
+  <section class="collage wrap" aria-label="Rodajes del estudio">
+    <figure data-up><img src="/img/direccion.webp" alt="Jesús dirigiendo a una actriz en un rodaje al aire libre" loading="lazy"></figure>
+    <figure data-up><img src="/img/bts/fama-monitor-rojo.webp" alt="Operador con monitor en un set con luz roja" loading="lazy"></figure>
+    <figure data-up><img src="/img/bts/juandi-playa-operadora.webp" alt="Rodaje en la playa del videoclip Hogueras" loading="lazy"></figure>
+    <figure data-up><img src="/img/monitor.webp" alt="Monitor de cámara durante un rodaje" loading="lazy"></figure>
+    <figure data-up><img src="/img/bts/lqd-direccion.webp" alt="Dirección en el rodaje de Lo que digan" loading="lazy"></figure>
+    <figure data-up><img src="/img/bts/tati-noche.webp" alt="Rodaje nocturno con artista" loading="lazy"></figure>
+    <figure data-up><img src="/img/tableta.webp" alt="Plan de rodaje en una tableta" loading="lazy"></figure>
+    <figure data-up><img src="/img/bts/fama-equipo.webp" alt="El equipo durante un rodaje" loading="lazy"></figure>
+    <figure data-up><img src="/img/bts/lqd-claqueta.webp" alt="Claqueta antes de una toma" loading="lazy"></figure>
+  </section>
+  <CtaBand />
+  <SiteFooter />
+</main>
+<SeoPerson />
+</StudioLayout>

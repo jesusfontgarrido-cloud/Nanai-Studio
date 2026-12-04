@@ -1,63 +1,234 @@
 ---
-/**
- * Inicio. Orden: hero · cinta de oficios · cómo trabajamos (en bloques, un solo método
- * para marcas y artistas) · proceso (franja sin número) · el trabajo · la idea firmada por quien dirige · preguntas ·
- * contacto. La piel anterior sigue en `_retirado/`.
- */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/flat.css';
-import '../styles/cv-skin.css';
-import FlatMotion from '../components/flat/FlatMotion.astro';
-import FlatFx from '../components/flat/FlatFx.astro';
-import FlatDock from '../components/flat/FlatDock.astro';
-import FlatIndex from '../components/flat/FlatIndex.astro';
-import NanaiStage from '../components/flat/NanaiStage.astro';
-import FlatAbout from '../components/flat/FlatAbout.astro';
-import FlatBand from '../components/flat/FlatBand.astro';
-import FlatSteps from '../components/flat/FlatSteps.astro';
-import FlatWork from '../components/flat/FlatWork.astro';
-import FlatManifesto from '../components/flat/FlatManifesto.astro';
-import FlatFaq from '../components/flat/FlatFaq.astro';
-import FlatReviews from '../components/flat/FlatReviews.astro';
-import FlatContact from '../components/flat/FlatContact.astro';
-import FlatFooter from '../components/flat/FlatFooter.astro';
-import { featuredWork, homeFaq } from '../data/copy';
-import { featuredProjects } from '../data/work';
+import StudioLayout from '../layouts/StudioLayout.astro';
+import ContactForm from '../components/studio/ContactForm.astro';
+import Collaborators from '../components/studio/Collaborators.astro';
+import SiteFooter from '../components/studio/SiteFooter.astro';
+// Same questions as the visible list below, for search engines
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+  ["¿Por dónde empezamos?", "Escríbenos con lo que tengas, aunque sea una idea a medias. Con eso preparamos una primera llamada para entender qué quieres conseguir."],
+  ["¿Y si no sé qué necesito?", "Para eso está esa llamada: nos cuentas el objetivo y te decimos qué tiene sentido hacer, sea un vídeo, una campaña, fotos o una web."],
+  ["¿Qué tengo que tener preparado?", "Qué quieres conseguir y a quién va dirigido. Si tienes marca, materiales o referencias que te gusten, mejor; si no, lo trabajamos juntos."],
+  ["¿Cuánto tarda un proyecto?", "Depende del encargo. En la propuesta va el calendario con cada fase, de la idea a la entrega."],
+  ["¿Qué recibo al terminar?", "Las piezas acabadas y listas para publicar: los vídeos en el formato de cada canal, las fotos editadas o la web funcionando."],
+  ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+};
 ---
 
-<BaseLayout
-  title="Nanai Studio | Productora audiovisual creativa en Sevilla: vídeo y fotografía"
-  description="Productora creativa en Sevilla: vídeo publicitario, branded content, videoclips, fotografía y webs para marcas, artistas y creadores. Usamos datos e IA para que cada pieza cumpla su objetivo."
-  path="/"
->
-  <div class="flat">
-    <FlatMotion />
-    <FlatFx />
-    <FlatDock />
-    <FlatIndex
-      items={[
-        { id: 'inicio', label: 'Inicio' },
-        { id: 'metodo', label: 'Cómo trabajamos' },
-        { id: 'proceso', label: 'Proceso' },
-        { id: 'trabajo', label: 'Trabajo' },
-        { id: 'la-idea', label: 'La idea' },
-        { id: 'preguntas', label: 'Preguntas' },
-        { id: 'contacto', label: 'Contacto' },
-      ]}
-    />
+<StudioLayout title="Nanai Studio · Estudio creativo en Sevilla" description="Estudio creativo en Sevilla: estrategia, vídeo, foto y webs para marcas, empresas y entidades." kind="home" bodyClass="at-hero">
+<script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+<nav class="index" aria-label="Secciones">
+  <a href="#inicio" data-sec="inicio"><span>Inicio</span><i></i></a>
+  <a href="#que-hacemos" data-sec="que-hacemos"><span>Qué hacemos</span><i></i></a>
+  <a href="#colaboradores" data-sec="colaboradores"><span>Colaboradores</span><i></i></a>
+  <a href="#estudio" data-sec="estudio"><span>Estudio</span><i></i></a>
+  <a href="#trabajo" data-sec="trabajo"><span>Trabajo</span><i></i></a>
+  <a href="#metodo" data-sec="metodo"><span>Cómo trabajamos</span><i></i></a>
+  <a href="#resenas" data-sec="resenas"><span>Reseñas</span><i></i></a>
+  <a href="#preguntas" data-sec="preguntas"><span>Preguntas</span><i></i></a>
+  <a href="#contacto" data-sec="contacto"><span>Contacto</span><i></i></a>
+</nav>
 
-    <main id="contenido">
-      <NanaiStage />
-      <FlatAbout />
-      <FlatBand />
-      <FlatSteps />
-      <FlatWork projects={featuredProjects} title={featuredWork.title} deck={featuredWork.deck} more={{ href: '/trabajos', label: 'Ver todos los trabajos' }} />
-      <FlatManifesto />
-      <FlatFaq items={homeFaq} />
-      <FlatReviews />
-      <FlatContact />
-    </main>
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="#inicio" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/trabajos/">Trabajos</a><a href="#que-hacemos" class="hide-m">Qué hacemos</a><a href="/sobre-nosotros/"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
 
-    <FlatFooter />
-  </div>
-</BaseLayout>
+<main id="main">
+  <section class="hero on-photo" id="inicio" data-sec-id="inicio" aria-label="Inicio">
+    <div class="media" data-hero-media>
+      <video data-reel data-src="/img/reel-1080.mp4" data-src-m="/img/reel-m.mp4" poster="/img/reel-poster.webp?v=3" data-poster-m="/img/reel-poster-m.webp?v=3" muted loop playsinline preload="none" aria-label="Reel de Nanai Studio: fragmentos de videoclips, anuncios y rodajes del estudio"></video>
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i>
+      <div class="meta"><span class="rec"><span class="dot"></span>REC <span id="tc">00:00:00:00</span></span><span>SEV 37.39°N 5.99°W</span></div>
+    </div>
+    <div class="copy wrap">
+      <p class="label">Estudio creativo en Sevilla</p>
+      <h1 data-hero-title>Que se sienta, <span class="em">y que funcione</span></h1>
+      <p class="sub">Estrategia, vídeo, foto y webs para marcas, empresas y entidades.</p>
+      <div class="ctas"><a class="pill solid" href="/trabajos/">Ver trabajos</a><a class="pill" href="https://wa.me/34689026420" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <button class="sound" type="button" data-reel-toggle aria-pressed="true" aria-label="Pausar el reel"><span class="i-pause" aria-hidden="true"></span></button>
+  </section>
+
+  <section class="state wrap" aria-label="Qué es Nanai">
+    <p class="words">Pensamos la idea, la rodamos y la ponemos a trabajar. <span class="em">Vídeo, foto y webs</span> para que tu marca venda.</p>
+  </section>
+
+  <section class="services wrap" id="que-hacemos" data-sec-id="que-hacemos">
+    <div class="head"><h2 data-split>Qué <span class="em">hacemos</span></h2><p class="label">Cuatro encargos, de la idea a la entrega</p></div>
+    <div class="stack">
+
+      <article class="scard t-red" style="--i:0">
+        <div class="in"><div class="verb" data-vblur>Lanzar</div><div class="txt"><h3>Presentar un producto nuevo</h3><ul class="get" aria-label="Lo que recibes"><li>Concepto y guion</li><li>Vídeo principal</li><li>Cortes para redes</li></ul><a class="case-link" href="/trabajos/traders-business-school/">Ver caso · Traders Business School <span class="arrow">→</span></a></div></div>
+        <div class="art art-launch" aria-hidden="true" data-art>
+          <svg class="trail" viewBox="0 0 600 500" preserveAspectRatio="none"><path d="M30 470 C 160 430, 250 330, 330 230 S 500 60, 580 30" pathLength="1"/></svg>
+          <figure class="main"><video data-auto src="/img/traders-loop.mp4" poster="/img/tbs.webp" muted loop playsinline preload="none"></video><span class="tc">16:9 · principal</span></figure>
+          <figure class="cut c1"><img src="/img/launch/h.webp" alt="" loading="lazy"><span>16:9</span></figure>
+          <figure class="cut c2"><img src="/img/launch/v.webp" alt="" loading="lazy"><span>9:16</span></figure>
+          <figure class="cut c3"><img src="/img/launch/s.webp" alt="" loading="lazy"><span>1:1</span></figure>
+          <i class="reg r1"></i><i class="reg r2"></i>
+        </div>
+        <span class="n">01 / 04</span>
+      </article>
+
+      <article class="scard t-night" style="--i:1">
+        <div class="in"><div class="verb" data-vblur>Captar</div><div class="txt"><h3>Conseguir clientes con anuncios</h3><ul class="get" aria-label="Lo que recibes"><li>Guiones de anuncio</li><li>Versiones por canal</li><li>Producción con IA</li></ul><a class="case-link" href="/trabajos/traders-business-school/">Ver caso · anuncios con IA <span class="arrow">→</span></a></div></div>
+        <div class="art art-test" aria-hidden="true" data-art>
+          <figure class="ad a1"><span class="tag">Gancho A</span><img src="/img/ads/gancho-a.webp" alt="" loading="lazy"><span class="sp">Patrocinado</span><b class="st">Se itera</b></figure>
+          <figure class="ad a2 win"><span class="tag">Gancho B</span><img src="/img/ads/gancho-b.webp" alt="" loading="lazy"><span class="sp">Patrocinado</span><b class="st">Se escala</b></figure>
+          <figure class="ad a3 off"><span class="tag">Gancho C</span><img src="/img/ads/gancho-c.webp" alt="" loading="lazy"><span class="sp">Patrocinado</span><b class="st">Se retira</b></figure>
+          <p class="by">Los datos deciden: ROAS · CTR · coste por lead</p>
+        </div>
+        <span class="n">02 / 04</span>
+      </article>
+
+      <article class="scard t-paper" style="--i:2">
+        <div class="in"><div class="verb" data-vblur>Mostrar</div><div class="txt"><h3>Que tu marca se vea <span class="em">como es</span></h3><ul class="get" aria-label="Lo que recibes"><li>Foto de producto</li><li>Espacio y equipo</li><li>Edición y color</li></ul><a class="case-link" href="/trabajos/lima-sorda/">Ver caso · Lima Sorda <span class="arrow">→</span></a></div></div>
+        <div class="art art-show" aria-hidden="true" data-art>
+          <figure class="print p1"><img src="/img/carne.webp" alt="" loading="lazy"><i class="crop"></i></figure>
+          <figure class="print p2"><img src="/img/postres.webp" alt="" loading="lazy"></figure>
+          <ul class="swatches"><li style="--c:#1B1714"><span>#1B1714</span></li><li style="--c:#7A2A22"><span>#7A2A22</span></li><li style="--c:#B5703A;--t:#151514"><span>#B5703A</span></li><li style="--c:#E7B23C;--t:#151514"><span>#E7B23C</span></li></ul>
+        </div>
+        <span class="n">03 / 04</span>
+      </article>
+
+      <article class="scard t-bone" style="--i:3">
+        <div class="in"><div class="verb" data-vblur>Convertir</div><div class="txt"><h3>Una web que trabaje por ti</h3><ul class="get" aria-label="Lo que recibes"><li>Diseño</li><li>Desarrollo</li><li>Textos</li><li>SEO técnico</li></ul><a class="case-link" href="/trabajos/nanai-weddings/">Ver caso · Nanai Weddings <span class="arrow">→</span></a></div></div>
+        <div class="art art-web" aria-hidden="true" data-art>
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>weddings.nanaistudio.es</span></div><img src="/img/weddings/home-d.webp" alt="" loading="lazy"><svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6L9.6 20z"/></svg><i class="ripple"></i></div>
+          <div class="mob"><img src="/img/weddings/tarifas-m.webp?v=2" alt="" loading="lazy"></div>
+          <span class="chip k1">visita</span><span class="chip k2">consulta</span>
+        </div>
+        <span class="n">04 / 04</span>
+      </article>
+
+    </div>
+  </section>
+
+  <Collaborators />
+
+  <div class="behind wrap"><p class="label">Y detrás de todo esto</p><span class="down" aria-hidden="true"></span></div>
+
+  <section class="studio wrap" id="estudio" data-sec-id="estudio">
+    <div class="st-head"><p class="label"><span class="dot"></span>Dirección</p><h2 data-split>Jesús Font, <span class="em">dirección creativa</span></h2></div>
+    <figure class="st-media" data-grow><img src="/img/jesus.webp" alt="Jesús Font, director de Nanai Studio" width="1280" height="1600" loading="lazy"></figure>
+    <div class="st-body">
+      <div class="st-txt">
+        <p>Filmmaker creativo desde 2019. Viene del marketing, como creative strategist, y desde ahí aprendió cada flujo de un equipo creativo: estrategia, guion, rodaje, montaje, diseño y lectura de datos.</p>
+        <p class="st-sub">Dirige cada proyecto de principio a fin y elige a quién sumar en cada encargo.</p>
+        <a class="case-link dark-ink" href="/sobre-nosotros/">Conoce el estudio <span class="arrow">→</span></a>
+      </div>
+      <ul class="hitos" data-hitos>
+        <li><b>4 M€</b><span>Objetivo de facturación alcanzado antes de lo previsto en 2025, con el equipo de marketing de Traders Business School.</span></li>
+        <li><b>+100 k€</b><span>Por encima del objetivo de beneficio mensual a finales de 2025.</span></li>
+        <li><b>+100</b><span>Piezas para campañas desde 2025.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" id="trabajo" data-sec-id="trabajo" data-dark>
+    <div class="head wrap"><h2 data-split>Trabajo <span class="em">seleccionado</span></h2><a class="pill" href="/trabajos/">Ver todos los trabajos <span class="arrow">→</span></a></div>
+    <div class="cases full">
+      <article class="case f" id="caso-tbs"><div class="cin">
+        <a class="cbg" href="/trabajos/traders-business-school/" tabindex="-1" aria-hidden="true"><img class="pst" src="/img/cases/tbs-page.webp" alt="" loading="lazy"><video data-auto src="/img/cases/tbs-page.mp4" poster="/img/cases/tbs-page.webp" muted loop playsinline preload="metadata"></video></a><div class="cs" aria-hidden="true"></div>
+        <div class="ci wrap" data-info><p class="k"><b>01</b> · Formación online</p><h3><a href="/trabajos/traders-business-school/">Traders Business School</a></h3><p class="what">El lanzamiento de un curso de trading: el vídeo de su página de venta, un spot y anuncios hechos con IA.</p><p class="res">Con su equipo de marketing, el objetivo de facturación de <b>4 M€</b> se alcanzó antes de lo previsto en 2025</p><ul class="tags"><li>Dirección creativa</li><li>Producción</li><li>Vídeo de venta</li><li>Spot</li><li>Anuncios con IA</li></ul><a class="case-link" href="/trabajos/traders-business-school/">Ver proyecto <span class="arrow">→</span></a></div>
+      </div></article>
+      <article class="case f web" id="caso-weddings"><div class="cin">
+        <a class="cbg" href="/trabajos/nanai-weddings/" tabindex="-1" aria-hidden="true" data-web>
+          <video class="amb" data-auto src="/img/weddings/bea-jose-bucle.mp4" muted loop playsinline preload="none"></video>
+          <div class="devices">
+            <div class="browser"><div class="bar">weddings.nanaistudio.es</div><div class="page"><img src="/img/weddings/tour.webp" alt="" width="1200" height="2900" loading="lazy" data-tour></div></div>
+            <div class="phone p-a"><img src="/img/weddings/home-m.webp?v=2" alt="" loading="lazy"></div>
+            <div class="phone p-b"><img src="/img/weddings/tarifas-m.webp?v=2" alt="" loading="lazy"></div>
+          </div>
+        </a><div class="cs" aria-hidden="true"></div>
+        <div class="ci wrap" data-info><p class="k"><b>02</b> · Diseño web</p><h3><a href="/trabajos/nanai-weddings/">Nanai Weddings</a></h3><p class="what">La web de nuestra línea de bodas, diseñada y programada en el estudio: tráileres, tarifas con calculadora y un canal para profesionales.</p><ul class="tags"><li>Diseño web</li><li>Desarrollo</li><li>Textos</li><li>SEO técnico</li></ul><a class="case-link" href="/trabajos/nanai-weddings/">Ver proyecto <span class="arrow">→</span></a></div>
+      </div></article>
+      <article class="case f" id="caso-lima"><div class="cin">
+        <a class="cbg tri" href="/trabajos/lima-sorda/" tabindex="-1" aria-hidden="true"><span class="col"><img src="/img/carne.webp" alt="" loading="lazy"><img src="/img/lima-sorda-postres-mesa.webp" alt="" loading="lazy"></span><span class="col"><img src="/img/postres.webp" alt="" loading="lazy"><img src="/img/lima-sorda-postre.webp" alt="" loading="lazy"></span><span class="col"><img src="/img/lima-sorda-casa-manolo.webp" alt="" loading="lazy" style="object-position:84% 50%"></span></a><div class="cs" aria-hidden="true"></div>
+        <div class="ci wrap" data-info><p class="k"><b>03</b> · Restauración</p><h3><a href="/trabajos/lima-sorda/">Lima Sorda</a></h3><p class="what">Un grupo de restauración: su producto y la imagen de sus locales.</p><ul class="tags"><li>Fotografía de producto</li><li>Food styling</li><li>Imagen de los locales</li></ul><a class="case-link" href="/trabajos/lima-sorda/">Ver proyecto <span class="arrow">→</span></a></div>
+      </div></article>
+      <article class="case f" id="caso-anavas"><div class="cin">
+        <a class="cbg" href="/trabajos/ana-vas/" tabindex="-1" aria-hidden="true"><img class="pst" src="/img/cases/anavas-montaje.webp" alt="" loading="lazy"><video data-auto src="/img/cases/anavas-montaje.mp4" poster="/img/cases/anavas-montaje.webp" muted loop playsinline preload="metadata"></video></a><div class="cs" aria-hidden="true"></div>
+        <div class="ci wrap" data-info><p class="k"><b>04</b> · Música</p><h3><a href="/trabajos/ana-vas/">Ana Vas</a></h3><p class="what">Cinco videoclips: La Impostora, Fama de Maleante, Egoísta, Lo que digan y Báilame.</p><ul class="tags"><li>Dirección</li><li>Producción</li></ul><a class="case-link" href="/trabajos/ana-vas/">Ver proyecto <span class="arrow">→</span></a></div>
+      </div></article>
+    </div>
+    <div class="also wrap">
+      <div class="also-head"><p class="label">Y también</p><h3>Más trabajo del estudio</h3></div>
+      <ol class="also-list">
+        <li><a href="/trabajos/promua/"><span class="n">05</span><b>Promua</b><span>18 aniversario · evento</span></a></li>
+        <li><a href="/trabajos/#marca-redes"><span class="n">06</span><b>La Barbería de Flory</b><span>Reels para redes</span></a></li>
+        <li><a href="/trabajos/#marca-redes"><span class="n">07</span><b>Zeling</b><span>Teaser documental</span></a></li>
+        <li><a href="/trabajos/#videoclips"><span class="n">08</span><b>La2bleT</b><span>Videoclip</span></a></li>
+        <li><a href="/trabajos/#videoclips"><span class="n">09</span><b>Rubén Avilés</b><span>Videoclip</span></a></li>
+        <li><a href="/trabajos/#videoclips"><span class="n">10</span><b>Juandi</b><span>Videoclip</span></a></li>
+      </ol>
+      <a class="pill solid big" href="/trabajos/">Ver todos los trabajos <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section class="method wrap" id="metodo" data-sec-id="metodo">
+    <div class="mhead" data-mhead>
+      <figure class="float arch" style="left:4%;top:4%;width:clamp(84px,11vw,170px)" data-depth="1" aria-hidden="true"><span data-bob><img src="/img/bts/juandi-plan-tableta.webp" alt="" loading="lazy"></span></figure>
+      <figure class="float tilt" style="right:3%;top:8%;width:clamp(110px,13vw,200px)" data-depth=".6" aria-hidden="true"><span data-bob><img src="/img/bts/juandi-playa-operadora.webp" alt="" loading="lazy"></span></figure>
+      <figure class="float circle" style="left:10%;bottom:2%;width:clamp(76px,9vw,140px)" data-depth="1.4" aria-hidden="true"><span data-bob><img src="/img/bts/impostora-gimbal.webp" alt="" loading="lazy"></span></figure>
+      <figure class="float square" style="right:11%;bottom:0;width:clamp(84px,10vw,156px)" data-depth=".9" aria-hidden="true"><span data-bob><img src="/img/bts/lqd-claqueta.webp" alt="" loading="lazy"></span></figure>
+      <div><span class="label">Cómo trabajamos</span><h2 data-split>De la <span class="em">idea</span> a la entrega</h2></div>
+    </div>
+    <div class="steps">
+      <div class="rail" aria-hidden="true"><i id="rail"></i></div>
+      <div class="step"><span class="n">01</span><h3>Análisis</h3><p>Objetivo, datos y referencias.</p></div>
+      <div class="step"><span class="n">02</span><h3>Concepto</h3><p>Cerramos la idea antes de producir.</p></div>
+      <div class="step"><span class="n">03</span><h3>Producción</h3><p>Rodamos, fotografiamos o diseñamos.</p></div>
+      <div class="step"><span class="n">04</span><h3>Postproducción</h3><p>Montaje, color, sonido y versiones para cada canal.</p></div>
+      <div class="step"><span class="n">05</span><h3>Aprendizaje</h3><p>Leemos los resultados y los llevamos a la siguiente pieza.</p></div>
+    </div>
+    <div class="kickoff" data-kickoff>
+      <p class="kick-t">La primera reunión es <u>gratis</u></p>
+      <a class="kick-btn" href="https://wa.me/34689026420" target="_blank" rel="noopener">Concertar reunión <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section class="reviews wrap" id="resenas" data-sec-id="resenas">
+    <div class="head"><h2 data-split>Lo que <span class="em">dicen</span></h2>
+      <div class="score"><b>5,0</b><span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><span class="label">6 reseñas en Google</span></div></div>
+    <div class="quotes">
+      <figure data-quote><blockquote>«Muy agradable la experiencia. Cumplen con los tiempos acordados, son súper amables y el resultado es inmejorable. Súper profesionales.»</blockquote><figcaption>Ana Vas · Google · <a href="/trabajos/ana-vas/">Ver sus videoclips</a></figcaption></figure>
+      <figure data-quote><blockquote>«Los resultados del trabajo con Jesús para mi clienta han sido muy bonitos y profesionales. Volveremos a trabajar juntos.»</blockquote><figcaption>Nerea Linares · Google</figcaption></figure>
+    </div>
+    <div class="more"><a class="pill" href="https://www.google.com/maps/place//data=!4m3!3m2!1s0x4be9a5ed95714759:0xd2cc1a64b6f5f1e9" target="_blank" rel="noopener">Ver las reseñas en Google <span class="arrow">→</span></a></div>
+  </section>
+
+  <section class="faq-sec wrap" id="preguntas" data-sec-id="preguntas" aria-labelledby="faq-h">
+    <div class="faq">
+    <div class="faq-head"><p class="label">Antes de empezar</p><h2 id="faq-h" data-split>Lo que nos suelen <span class="em">preguntar</span></h2></div>
+    <div class="faq-list">
+      <details><summary>¿Por dónde empezamos?<span class="crow-plus" aria-hidden="true"></span></summary><p>Escríbenos con lo que tengas, aunque sea una idea a medias. Con eso preparamos una primera llamada para entender qué quieres conseguir.</p></details>
+      <details><summary>¿Y si no sé qué necesito?<span class="crow-plus" aria-hidden="true"></span></summary><p>Para eso está esa llamada: nos cuentas el objetivo y te decimos qué tiene sentido hacer, sea un vídeo, una campaña, fotos o una web.</p></details>
+      <details><summary>¿Qué tengo que tener preparado?<span class="crow-plus" aria-hidden="true"></span></summary><p>Qué quieres conseguir y a quién va dirigido. Si tienes marca, materiales o referencias que te gusten, mejor; si no, lo trabajamos juntos.</p></details>
+      <details><summary>¿Cuánto tarda un proyecto?<span class="crow-plus" aria-hidden="true"></span></summary><p>Depende del encargo. En la propuesta va el calendario con cada fase, de la idea a la entrega.</p></details>
+      <details><summary>¿Qué recibo al terminar?<span class="crow-plus" aria-hidden="true"></span></summary><p>Las piezas acabadas y listas para publicar: los vídeos en el formato de cada canal, las fotos editadas o la web funcionando.</p></details>
+    </div>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contacto" data-sec-id="contacto" data-dark>
+    <div data-vblur><h2 class="big" id="big">Hablemos<span class="face" data-bob aria-hidden="true"><img src="/img/jesus.webp" alt="" loading="lazy"></span></h2></div>
+    <div class="grid">
+      <div><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealp" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><g class="ring"><text><textPath href="#sealp">QUE SE SIENTA · Y QUE FUNCIONE · NANAI STUDIO · SEVILLA · </textPath></text></g><circle cx="100" cy="100" r="30" fill="#DE1212"/></svg><p style="font-size:clamp(1.1rem,1.6vw,1.4rem);max-width:30ch">Cuéntanos qué tienes en mente. Lo más rápido es WhatsApp.</p><a class="wa" href="https://wa.me/34689026420" target="_blank" rel="noopener">689 026 420</a><p class="label"><a class="mail" href="mailto:nanaistudio.audiovisual@gmail.com">nanaistudio.audiovisual@gmail.com</a></p></div>
+      <ContactForm />
+      <ol class="next" aria-label="Qué pasa cuando nos escribes">
+        <li><span class="n">01</span><b>Nos cuentas la idea</b><span>Por WhatsApp, por correo o con el formulario. Te respondemos en menos de 48 horas.</span></li>
+        <li><span class="n">02</span><b>Hablamos</b><span>Una llamada para entender el objetivo, el plazo y dónde se va a ver.</span></li>
+        <li><span class="n">03</span><b>Propuesta</b><span>Un plan con las fases, el calendario y el presupuesto.</span></li>
+      </ol>
+    </div>
+  </section>
+  <SiteFooter tone="home" />
+</main>
+</StudioLayout>

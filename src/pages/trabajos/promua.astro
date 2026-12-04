@@ -1,0 +1,33 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import '../../styles/studio/pages.css';
+import CtaBand from '../../components/studio/CtaBand.astro';
+import SiteFooter from '../../components/studio/SiteFooter.astro';
+---
+
+<StudioLayout title="Promua · Nanai Studio" description="Promua: El 18 aniversario de Promua, escuela de maquilladores: una pieza para su evento, con el trabajo de sus maquilladoras y el desfile de novias." kind="page">
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="/" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/" class="hide-m">Inicio</a><a href="/trabajos/" aria-current="page">Trabajos</a><a href="/sobre-nosotros/"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="/#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
+<main id="main">
+<nav class="subbar" aria-label="Proyectos"><div class="wrap sb-in"><a class="sb-back" href="/trabajos/"><span class="arrow">←</span> Trabajos <span class="sb-sep">/</span> <b>Promua</b></a><span class="sb-pn"><a href="/trabajos/ana-vas/" aria-label="Anterior: Ana Vas"><span class="arrow">←</span><span class="l-d"> Ana Vas</span></a><span class="sb-n">05 / 09</span><a href="/trabajos/moda/" aria-label="Siguiente: Moda"><span class="l-d">Moda </span><span class="arrow">→</span></a></span></div></nav>
+  <section class="phead wrap">
+    <p class="label" data-up>Evento · 18 aniversario</p>
+    <h1 data-h1>Promua</h1>
+    <p class="lead" data-up>El 18 aniversario de Promua, escuela de maquilladores: una pieza para su evento, con el trabajo de sus maquilladoras y el desfile de novias.</p>
+    <div class="meta" data-up><div><span class="label">Qué hicimos</span><ul class="tags"><li>Dirección</li><li>Producción</li><li>Pieza de marca</li></ul></div></div>
+  </section>
+  <div class="wrap"><figure class="phero " data-zoom style="margin-top:0"><img src="/img/promua/p2.webp" alt="Novias del desfile del 18 aniversario de Promua"><figcaption class="cartela" aria-hidden="true"><span class="c-tl">NANAI STUDIO</span><span class="c-tr">DIRECCIÓN · JESÚS FONT</span><b class="c-t">18 aniversario</b><span class="c-bl">PROMUA</span><span class="c-br">EVENTO · PIEZA DE MARCA</span></figcaption></figure></div>
+  <section class="story wrap"><p class="label" data-up>El encargo</p><div class="st-t" data-up data-kids><h2>Contar dieciocho años en un minuto</h2><p>Un vídeo de marca para el aniversario de la escuela: el ambiente del evento, las maquilladoras trabajando y el desfile de novias.</p></div></section>
+  <section class="featured wrap" data-up><a class="yt feature" href="https://www.youtube.com/watch?v=X9rKRdIHmTI" target="_blank" rel="noopener" data-yt="X9rKRdIHmTI" data-title="18 aniversario"><span class="th"><img src="/img/yt/X9rKRdIHmTI.webp" alt="" loading="lazy" width="1280" height="720"><i class="play" aria-hidden="true"></i></span><span><b>18 aniversario</b><small>Promua · pieza de marca</small></span></a></section>
+  <section class="pfig full wrap"><div class="duo2">
+      <figure data-zoom style="aspect-ratio:4/3"><img src="/img/promua/p3.webp" alt="Maquilladoras trabajando durante el evento" loading="lazy"></figure>
+      <figure data-zoom style="aspect-ratio:4/3"><img src="/img/promua/p6.webp" alt="Detalle de maquillaje de ojos" loading="lazy" style="object-position:40% 50%"></figure>
+    </div></section>
+  <div class="next wrap"><div><span class="label">Siguiente proyecto</span><a class="big" href="/trabajos/traders-business-school/">Traders Business School <span class="arrow">→</span></a></div><a class="pill" href="/trabajos/">Todos los trabajos</a></div>
+  <CtaBand />
+  <SiteFooter />
+</main>
+</StudioLayout>

@@ -1,0 +1,39 @@
+---
+/** Layout of the 2026 «estudio creativo» design (every public page; /jesus-font keeps BaseLayout). */
+import SeoHead from '../components/SeoHead.astro';
+import HomeScript from '../components/studio/HomeScript.astro';
+import PageScript from '../components/studio/PageScript.astro';
+import '../styles/studio/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  kind?: 'home' | 'page';
+  bodyClass?: string;
+}
+
+const { title, description, kind = 'page', bodyClass } = Astro.props;
+const home = kind === 'home';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={home ? '#0A0A0A' : '#F2EFEA'} />
+    <meta name="color-scheme" content="light" />
+    <link rel="preload" href="/fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+    {home && <link rel="preload" as="image" href="/img/reel-poster.webp?v=3" media="(min-aspect-ratio: 4/5)" />}
+    {home && <link rel="preload" as="image" href="/img/reel-poster-m.webp?v=3" media="(max-aspect-ratio: 4/5)" />}
+    <link rel="icon" href="/brand/isotipo-negro.svg" type="image/svg+xml" />
+    <SeoHead title={title} description={description} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <slot />
+    {home ? <HomeScript /> : <PageScript />}
+  </body>
+</html>

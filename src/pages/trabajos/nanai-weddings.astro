@@ -1,0 +1,33 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import '../../styles/studio/pages.css';
+import CtaBand from '../../components/studio/CtaBand.astro';
+import SiteFooter from '../../components/studio/SiteFooter.astro';
+---
+
+<StudioLayout title="Nanai Weddings · Nanai Studio" description="Nanai Weddings: La web de nuestra línea de bodas, diseñada, escrita y programada en el estudio." kind="page">
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="/" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/" class="hide-m">Inicio</a><a href="/trabajos/" aria-current="page">Trabajos</a><a href="/sobre-nosotros/"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="/#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
+<main id="main">
+<nav class="subbar" aria-label="Proyectos"><div class="wrap sb-in"><a class="sb-back" href="/trabajos/"><span class="arrow">←</span> Trabajos <span class="sb-sep">/</span> <b>Nanai Weddings</b></a><span class="sb-pn"><a href="/trabajos/traders-business-school/" aria-label="Anterior: Traders Business School"><span class="arrow">←</span><span class="l-d"> Traders Business School</span></a><span class="sb-n">02 / 09</span><a href="/trabajos/lima-sorda/" aria-label="Siguiente: Lima Sorda"><span class="l-d">Lima Sorda </span><span class="arrow">→</span></a></span></div></nav>
+  <section class="phead wrap">
+    <p class="label" data-up>Diseño web</p>
+    <h1 data-h1>Nanai Weddings</h1>
+    <p class="lead" data-up>La web de nuestra línea de bodas, diseñada, escrita y programada en el estudio.</p>
+    <div class="meta" data-up><div><span class="label">Qué hicimos</span><ul class="tags"><li>Diseño web</li><li>Desarrollo</li><li>Textos</li><li>SEO técnico</li><li>Vídeo propio</li></ul></div></div>
+  </section>
+  <div class="wrap"><figure class="mock warm" data-up><div class="mk-win"><div class="mk-bar"><i></i><i></i><i></i><span>weddings.nanaistudio.es</span></div><img src="/img/weddings/home-d.webp" alt="Portada de la web de Nanai Weddings" loading="lazy"></div><div class="mk-ph p1"><img src="/img/weddings/home-m.webp?v=2" alt="La portada en el móvil" loading="lazy"></div><div class="mk-ph p2"><img src="/img/weddings/tarifas-m.webp?v=2" alt="Las tarifas en el móvil" loading="lazy"></div></figure></div>
+  <section class="story wrap"><p class="label" data-up>El encargo</p><div class="st-t" data-up data-kids><h2>Una web para enseñar bodas y explicar lo que cuestan</h2><p>Que una pareja vea historias reales, entienda el precio sin tener que preguntar y escriba con su fecha.</p></div></section>
+  <section class="story wrap"><p class="label" data-up>Qué tiene</p><div class="st-t" data-up data-kids><h2>Tres páginas que hacen el trabajo</h2><ul class="feats big"><li>Historias de boda con su tráiler y su galería</li><li>Tarifas con calculadora: se elige el servicio y se ve el total al momento</li><li>Un canal propio para fotógrafos y wedding planners</li></ul></div></section>
+  <section class="pfig full wrap"><figure class="mock night three" data-up><div class="mk-ph q1"><img src="/img/weddings/historias-m.webp" alt="Historias de boda en el móvil" loading="lazy"></div><div class="mk-ph q2"><img src="/img/weddings/home-m.webp?v=2" alt="La portada en el móvil" loading="lazy"></div><div class="mk-ph q3"><img src="/img/weddings/tarifas-m.webp?v=2" alt="Las tarifas en el móvil" loading="lazy"></div></figure></section>
+  <section class="story wrap"><p class="label" data-up>Cómo se hizo</p><div class="st-t" data-up data-kids><h2>Diseño, textos y código en casa</h2><p>La diseñamos, escribimos los textos y la programamos en el estudio, con Astro, publicada en Cloudflare y con su SEO técnico.</p><p>Está en línea en <a href="https://weddings.nanaistudio.es/" target="_blank" rel="noopener">weddings.nanaistudio.es</a>.</p></div></section>
+  <section class="pfig full wrap"><figure class="mock warm wide" data-up><div class="mk-win"><div class="mk-bar"><i></i><i></i><i></i><span>weddings.nanaistudio.es</span></div><img src="/img/weddings/historias-d.webp" alt="Página de historias de boda con tráileres" loading="lazy"></div></figure></section>
+  <section class="pfig full wrap"><figure class="loopv" data-zoom><video data-auto src="/img/weddings/bea-jose-bucle.mp4" muted loop playsinline preload="none" aria-label="Fragmento de un tráiler de boda de Nanai Weddings"></video></figure></section>
+  <div class="next wrap"><div><span class="label">Siguiente proyecto</span><a class="big" href="/trabajos/lima-sorda/">Lima Sorda <span class="arrow">→</span></a></div><a class="pill" href="/trabajos/">Todos los trabajos</a></div>
+  <CtaBand />
+  <SiteFooter />
+</main>
+</StudioLayout>

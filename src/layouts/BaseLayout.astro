@@ -2,7 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
-import { site } from '../data/site';
+import SeoHead from '../components/SeoHead.astro';
 
 interface Props {
   title?: string;
@@ -23,45 +23,6 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(path ?? Astro.url.pathname, Astro.site).toString();
-const imageUrl = new URL(image, Astro.site).toString();
-const home = new URL('/', Astro.site).toString();
-
-// Datos estructurados: quién es el estudio, dónde está y cómo contactar. Solo datos reales.
-const [lat, lng] = [37.3891, -5.9845];
-const phone = '+' + site.whatsapp.replace(/\D/g, '');
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${home}#estudio`,
-      name: site.name,
-      description: 'Productora audiovisual creativa en Sevilla: vídeo publicitario, branded content, podcast, videoclips y fotografía para marcas, artistas y creadores.',
-      slogan: 'Que se sienta, y que funcione',
-      serviceType: ['Producción audiovisual', 'Vídeo publicitario', 'Branded content', 'Videoclips', 'Fotografía de producto y gastronomía', 'Fotografía de moda y retrato', 'Podcast'],
-      knowsAbout: ['Dirección creativa', 'Producción audiovisual', 'Marketing audiovisual'],
-      url: home,
-      logo: new URL('/brand/logo-apilado-negro.svg', Astro.site).toString(),
-      image: imageUrl,
-      email: site.email,
-      telephone: phone,
-      address: { '@type': 'PostalAddress', addressLocality: 'Sevilla', addressRegion: 'Andalucía', addressCountry: 'ES' },
-      geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },
-      areaServed: { '@type': 'Country', name: 'España' },
-      founder: { '@type': 'Person', '@id': `${home}#jesus-font`, name: 'Jesús Font', jobTitle: 'Director creativo y fundador' },
-      sameAs: [site.instagram],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${home}#web`,
-      url: home,
-      name: site.name,
-      inLanguage: 'es',
-      publisher: { '@id': `${home}#estudio` },
-    },
-  ],
-};
 ---
 
 <!doctype html>
@@ -69,9 +30,6 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#F4F4F1" />
     <link
       rel="preload"
@@ -99,27 +57,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://i.ytimg.com" />
     <link rel="icon" href="/brand/isotipo-negro.svg" type="image/svg+xml" />
 
-    <!-- Compartir -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Nanai Studio, productora audiovisual creativa en Sevilla" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-video-preview:-1'} />
-    <link rel="alternate" hreflang="es" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <SeoHead title={title} description={description} path={path} image={image} noindex={noindex} />
     <slot name="head" />
   </head>
   <body>

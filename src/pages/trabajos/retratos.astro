@@ -1,0 +1,34 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import '../../styles/studio/pages.css';
+import CtaBand from '../../components/studio/CtaBand.astro';
+import SiteFooter from '../../components/studio/SiteFooter.astro';
+---
+
+<StudioLayout title="Retratos · Fotografía · Nanai Studio" description="Retratos: Retrato con luz natural, en interior y en estudio: personas, no poses." kind="page">
+<nav class="dock" aria-label="Principal">
+  <a class="dlogo" href="/" aria-label="Nanai Studio, inicio"><img class="lw" src="/img/logo-blanco.svg" alt="" width="150" height="19"><img class="lb" src="/img/logo.svg" alt="" width="150" height="19"><img class="iw" src="/img/isotipo-blanco.svg" alt="" width="30" height="28"><img class="ib" src="/img/isotipo-negro.svg" alt="" width="30" height="28"></a>
+  <div class="links"><a href="/" class="hide-m">Inicio</a><a href="/trabajos/" aria-current="page">Trabajos</a><a href="/sobre-nosotros/"><span class="l-d">Sobre nosotros</span><span class="l-m">Estudio</span></a></div>
+  <div class="rt"><span class="status rec"><span class="dot"></span>Abierto a proyectos</span><a class="cta" href="/#contacto"><span class="dot"></span>Hablemos</a></div>
+</nav>
+<main id="main">
+<nav class="subbar" aria-label="Proyectos"><div class="wrap sb-in"><a class="sb-back" href="/trabajos/"><span class="arrow">←</span> Trabajos <span class="sb-sep">/</span> <b>Retratos</b></a><span class="sb-pn"><a href="/trabajos/beauty/" aria-label="Anterior: Beauty"><span class="arrow">←</span><span class="l-d"> Beauty</span></a><span class="sb-n">08 / 09</span><a href="/trabajos/social/" aria-label="Siguiente: Bodas y eventos"><span class="l-d">Bodas y eventos </span><span class="arrow">→</span></a></span></div></nav>
+  <section class="phead wrap">
+    <p class="label" data-up>Fotografía</p>
+    <h1 data-h1>Retratos</h1>
+    <p class="lead" data-up>Retrato con luz natural, en interior y en estudio: personas, no poses.</p>
+  </section>
+  <div class="wrap"><figure class="phero dip" data-up style="margin-top:0"><img src="/img/foto/retratos/PORTRAIT-04.webp" alt="" loading="eager"><img src="/img/foto/retratos/GOLDEN-02.webp" alt="" loading="eager"><figcaption class="cartela" aria-hidden="true"><span class="c-tl">NANAI STUDIO</span><span class="c-tr">FOTOGRAFÍA · JESÚS FONT</span><b class="c-t">Retratos</b><span class="c-bl">RETRATO</span><span class="c-br">LUZ NATURAL · INTERIOR · ESTUDIO</span></figcaption></figure></div>
+  <section class="story wrap"><p class="label" data-up>Luz natural</p><div class="st-t" data-up data-kids><h2>La luz que hay</h2><p>Calle, balcón y campo a contraluz: la luz decide el encuadre.</p></div></section>
+  <section class="pfig wrap"><div class="pgrid c3"><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/PORTRAIT-01.webp" alt="Retrato de un chico con fondo desenfocado" loading="lazy"></figure><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/PORTRAIT-02.webp" alt="Retrato de una chica a la hora dorada" loading="lazy"></figure><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/PORTRAIT-05.webp" alt="Retrato de una chica de pelo rojo bajo un puente" loading="lazy"></figure></div></section>
+  <section class="pfig wrap"><div class="pgrid c2"><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/GOLDEN-03.webp" alt="Una chica con una cámara analógica a contraluz" loading="lazy"></figure><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/PORTRAIT-08.webp" alt="Retrato de un chico en un balcón" loading="lazy"></figure></div></section>
+  <section class="pfig full wrap"><figure class="wideimg" data-zoom><img src="/img/foto/retratos/GOLDEN-08.webp" alt="La chica de espaldas en el campo al atardecer" loading="lazy"></figure></section>
+  <section class="story wrap"><p class="label" data-up>Interior</p><div class="st-t" data-up data-kids><h2>Color de casa</h2><p>Lámparas, neones y lo que haya en la habitación.</p></div></section>
+  <section class="pfig wrap"><div class="pgrid c3"><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/CAKE-00.webp" alt="Retrato con una tarta y una vela sobre la cabeza" loading="lazy"></figure><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/CAKE-07.webp" alt="Retrato tumbada sobre la mesa con luz cálida" loading="lazy"></figure><figure data-zoom style="aspect-ratio:2/3"><img src="/img/foto/retratos/CAKE-13.webp" alt="Retrato con las manos en las orejas" loading="lazy"></figure></div></section>
+  <section class="story wrap"><p class="label" data-up>Estudio</p><div class="st-t" data-up data-kids><h2>Luz construida</h2><p>Fondo, una o dos fuentes y una idea por foto.</p></div></section>
+  <section class="pfig wrap"><div class="pgrid c3"><figure data-zoom style="aspect-ratio:1012/1800"><img src="/img/foto/retratos/ESTUDIO-07.webp" alt="Retrato con franjas de luz roja" loading="lazy"></figure><figure data-zoom style="aspect-ratio:1012/1800"><img src="/img/foto/retratos/ESTUDIO-10.webp" alt="Retrato de un chico pensativo en estudio" loading="lazy"></figure><figure data-zoom style="aspect-ratio:1012/1800"><img src="/img/foto/retratos/ESTUDIO-21.webp" alt="Retrato sobre fondo naranja" loading="lazy"></figure></div></section>
+  <div class="next wrap"><div><span class="label">Siguiente</span><a class="big" href="/trabajos/social/">Bodas y eventos <span class="arrow">→</span></a></div><a class="pill" href="/trabajos/">Todos los trabajos</a></div>
+  <CtaBand />
+  <SiteFooter />
+</main>
+</StudioLayout>
