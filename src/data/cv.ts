@@ -15,7 +15,7 @@ export const cv = {
   whatsapp: 'https://wa.me/34689026420?text=' + encodeURIComponent('Hola Jesús, he visto tu CV en la web de Nanai.'),
   // Sin portfolio aparte: su portfolio es la web de Nanai Studio (decisión del usuario, 12-11-2026).
   /** Píldora «Ahora mismo» (sale de su experiencia actual). */
-  now: 'Filmmaker creativo en Traders Business School',
+  now: 'Especialista creativo en TenTuPlaza',
   /** Punto verde junto al retrato: lo pidió el usuario (12-11-2026). */
   available: 'Aceptando nuevos proyectos',
 
@@ -33,7 +33,7 @@ export const cv = {
   },
 
   numbers: [
-    { value: 100, prefix: '+', suffix: '', label: 'piezas para campañas de Traders Business School desde 2025' },
+    { value: 100, prefix: '+', suffix: '', label: 'piezas para campañas de Traders Business School entre 2025 y 2026' },
     { value: 100, prefix: '+', suffix: 'k€', label: 'por encima del objetivo de beneficio mensual a finales de 2025' },
     { value: 9.2, prefix: '', suffix: '', decimals: 1, label: 'de nota media en el Grado Superior de Imagen' },
     { value: 2019, prefix: '', suffix: '', plain: true, label: 'el año en que empecé como filmmaker independiente' },
@@ -41,16 +41,27 @@ export const cv = {
 
   experience: [
     {
-      dates: 'feb. 2025 – actualidad',
+      dates: 'nov. 2026 – actualidad',
+      role: 'Especialista creativo',
+      org: 'TenTuPlaza',
+      current: true,
+      tags: ['Anuncios', 'Contenido orgánico', 'Producción', 'IA audiovisual'],
+      points: [
+        'Anuncios y contenido orgánico para la escuela: planifico, produzco y edito el material audiovisual.',
+        'Asistencia y edición de las clases.',
+        'Del guion a la optimización de la edición con IA, para seguir el ritmo que piden las plataformas de anuncios.',
+      ],
+    },
+    {
+      dates: 'feb. 2025 – nov. 2026',
       role: 'Filmmaker creativo y fotógrafo',
       org: 'Traders Business School',
-      current: true,
       tags: ['Paid media', 'Producción', 'Fotografía', 'IA audiovisual'],
       link: { href: '#cat-marcas', label: 'Ver trabajo' },
       points: [
-        'Más de 100 piezas para campañas desde 2025, dentro del equipo de marketing.',
-        'Decido las creatividades con datos: leo ROAS, CTR y coste por lead para saber qué se escala, qué se itera y qué se retira.',
-        'Hago con IA el informe mensual de anuncios de Google y Meta que usa el equipo.',
+        'Más de 100 piezas para campañas, dentro del equipo de marketing.',
+        'Decidía las creatividades con datos: ROAS, CTR y coste por lead para saber qué se escalaba, qué se iteraba y qué se retiraba.',
+        'Hacía con IA el informe mensual de anuncios de Google y Meta que usaba el equipo.',
         'Superamos en 100k€ el objetivo de beneficio mensual a finales de 2025.',
       ],
     },
@@ -162,7 +173,7 @@ export const cv = {
       title: 'Asistentes con criterio de marca',
       org: 'Skills de Claude',
       tags: ['Claude', 'Prompting', 'Marca'],
-      points: ['Le enseño a la IA el estilo de cada marca (TBS, Nanai) para que cada pieza salga con su estilo sin repetir instrucciones.'],
+      points: ['Le enseño a la IA el estilo de cada marca (como Nanai) para que cada pieza salga con su estilo sin repetir instrucciones.'],
     },
   ],
 
