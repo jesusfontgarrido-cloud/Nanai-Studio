@@ -51,6 +51,20 @@ const onHome = variant === 'home';
           </span>
         </button>
       </div>
+      <div class="ccard dark-top" role="listitem">
+        <button class="ccard-btn" type="button" aria-expanded="false" aria-controls="colab-noelia" data-colab>
+          <span class="ccard-media">
+            <img class="ccard-photo" src="/img/colab/noelia.webp" alt="Noelia María con su cámara en la mano" width="720" height="900" loading="lazy">
+            <img class="ccard-blur" src="/img/colab/noelia.webp" alt="" width="720" height="900" loading="lazy">
+            <span class="ccard-name"><b>Noelia María</b><span class="ccard-st"><span class="dot"></span>Foto y vídeo de bodas</span></span>
+          </span>
+          <span class="ccard-foot">
+            <span class="ccard-av"><img class="full" src="/img/colab/noelia-logo.webp" alt="" width="161" height="161" loading="lazy"></span>
+            <span class="ccard-sig"><b>Noelia y Raúl</b><small>Desde Sevilla</small></span>
+            <span class="ccard-cta"><span class="crow-plus" aria-hidden="true"></span><span class="t-o">Ver ficha</span><span class="t-c">Cerrar</span></span>
+          </span>
+        </button>
+      </div>
       {onHome && (
       <div class="ccard dark-top" role="listitem">
         <button class="ccard-btn" type="button" aria-expanded="false" aria-controls="colab-claude" data-colab>
@@ -67,6 +81,7 @@ const onHome = variant === 'home';
       </div>
       )}
     </div>
+    <div class="cdots" hidden data-cdots><span class="cdots-on" aria-hidden="true"></span></div>
     <div class="cpanel" id="colab-jose" role="region" aria-label="José Antonio Pérez · Monochrome">
       <div class="cpanel-in"><div class="cgrid">
             <div class="cr-body" style="--d:0ms">
@@ -111,6 +126,26 @@ const onHome = variant === 'home';
             </div>
       </div></div>
     </div>
+    <div class="cpanel" id="colab-noelia" role="region" aria-label="Noelia María Fotografía">
+      <div class="cpanel-in"><div class="cgrid">
+            <div class="cr-body" style="--d:0ms">
+              <p>Fotografía y vídeo de bodas desde Sevilla, con disponibilidad para viajar. Al frente está Noelia María, fotógrafa y psicóloga, que sabe quitar los nervios delante de la cámara. El vídeo lo lleva Raúl, filmmaker del equipo.</p>
+              <p class="cr-credits">Solemos trabajar juntos en bodas, tanto en foto como en vídeo.</p>
+              <blockquote class="cr-quote">«Contamos tu historia real, sin más»<cite>Noelia María Fotografía</cite></blockquote>
+              <a class="case-link" href="https://www.instagram.com/noeliamariafotografia/" target="_blank" rel="noopener">Ver su trabajo<span class="dom"> · @noeliamariafotografia</span> <span class="arrow">↗</span></a>
+              <a class="case-link" href="https://www.bodas.net/fotografos/noelia-maria--e113554" target="_blank" rel="noopener">Leer opiniones<span class="dom"> · bodas.net</span> <span class="arrow">↗</span></a>
+            </div>
+            <ul class="cr-stats" style="--d:60ms">
+              <li><b>5,0</b><span>De nota en Bodas.net, con 30 opiniones.</span></li>
+              <li><b>100%</b><span>De las parejas que opinan allí la recomiendan.</span></li>
+              <li><b>7–10</b><span>Meses de antelación con los que conviene reservar.</span></li>
+            </ul>
+            <div class="cr-logos" style="--d:120ms">
+              <p class="label">Qué cubren</p>
+              <ul class="names"><li>Boda</li><li>Preboda</li><li>Postboda</li><li>Pedidas</li><li>Vídeo</li><li>Álbumes</li></ul>
+            </div>
+      </div></div>
+    </div>
     {onHome && (
     <div class="cpanel" id="colab-claude" role="region" aria-label="Claude, de Anthropic">
       <div class="cpanel-in"><div class="cgrid">
@@ -126,3 +161,37 @@ const onHome = variant === 'home';
     </div>
     )}
   </section>
+
+<script>
+  // Own position indicator for the collaborators strip (replaces the native scrollbar):
+  // one dot per card, and a red one that follows the scroll. Hidden when every card fits.
+  document.querySelectorAll<HTMLElement>('[data-cdots]').forEach((dots) => {
+    const strip = dots.closest('.colab')!.querySelector<HTMLElement>('.cards')!;
+    const cards = [...strip.querySelectorAll<HTMLElement>('.ccard')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const max = () => strip.scrollWidth - strip.clientWidth;
+
+    cards.forEach((card, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Ver ${card.querySelector('.ccard-name b')!.textContent}`);
+      dot.addEventListener('click', () => {
+        strip.scrollTo({ left: (max() * i) / (cards.length - 1), behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+      dots.append(dot);
+    });
+
+    const follow = () => {
+      const m = max();
+      const p = m > 0 ? Math.min(1, Math.max(0, strip.scrollLeft / m)) : 0;
+      dots.style.setProperty('--p', String(p * (cards.length - 1)));
+    };
+    const fit = () => {
+      dots.hidden = max() <= 1;
+      follow();
+    };
+    strip.addEventListener('scroll', follow, { passive: true });
+    new ResizeObserver(fit).observe(strip);
+    fit();
+  });
+</script>
