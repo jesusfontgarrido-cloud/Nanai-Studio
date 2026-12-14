@@ -5,7 +5,7 @@ export const site = {
   whatsapp: 'https://wa.me/34689026420',
   instagram: 'https://www.instagram.com/nanaistudio.av',
   /** Buzón que usa el estudio (confirmado por el usuario el 24-09). */
-  email: 'nanaistudio.audiovisual@gmail.com',
+  email: 'hola@nanaistudio.es',
   /** Pendiente: LinkedIn del estudio. */
   linkedin: null,
   weddings: 'https://weddings.nanaistudio.es/',
